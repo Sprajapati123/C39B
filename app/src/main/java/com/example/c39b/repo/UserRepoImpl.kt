@@ -2,8 +2,11 @@ package com.example.c39b.repo
 
 import com.example.c39b.model.UserModel
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.database.DataSnapshot
+import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.DatabaseReference
 import com.google.firebase.database.FirebaseDatabase
+import com.google.firebase.database.ValueEventListener
 
 class UserRepoImpl : UserRepo {
 
@@ -100,15 +103,56 @@ class UserRepoImpl : UserRepo {
         id: String,
         callback: (Boolean, String, UserModel?) -> Unit
     ) {
-        TODO("Not yet implemented")
+        ref.child(id).addValueEventListener(object : ValueEventListener {
+            override fun onDataChange(snapshot: DataSnapshot) {
+                if (snapshot.exists()) {
+                    val users = snapshot.getValue(UserModel::class.java)
+//                    users.let {
+//                        callback(true, "data fetched", it)
+//                    }
+
+                    if (users != null) {
+                        callback(true, "data fetched", users)
+                    }
+                }
+            }
+
+            override fun onCancelled(error: DatabaseError) {
+                callback(false, error.message, null)
+            }
+        })
     }
 
     override fun getAllUser(callback: (Boolean, String, List<UserModel>?) -> Unit) {
-        TODO("Not yet implemented")
+        ref.addValueEventListener(object : ValueEventListener {
+            override fun onDataChange(snapshot: DataSnapshot) {
+                if (snapshot.exists()) {
+                    var _allUsers = mutableListOf<UserModel>()
+
+                    for (data in snapshot.children) {
+                        val users = data.getValue(UserModel::class.java)
+                        if (users != null) {
+                            _allUsers.add(users)
+                        }
+                    }
+                    callback(true, "fetcged", _allUsers)
+
+                }
+            }
+
+            override fun onCancelled(error: DatabaseError) {
+                callback(false, error.message, null)
+            }
+        })
     }
 
     override fun logout(callback: (Boolean, String) -> Unit) {
-        TODO("Not yet implemented")
+        try {
+            auth.signOut()
+            callback(true, "logout successful")
+        } catch (e: Exception) {
+            callback(false, "${e.message}")
+        }
     }
 
     override fun forgetPassword(
