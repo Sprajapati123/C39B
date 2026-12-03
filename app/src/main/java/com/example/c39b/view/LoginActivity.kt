@@ -69,8 +69,7 @@ fun LoginBody() {
 
     var visibility by remember() { mutableStateOf(true) }
 
-    val userViewModel = remember { UserViewModel(repo = UserRepoImpl()) }
-
+    val userViewModel = remember { UserViewModel(UserRepoImpl()) }
 
     Column(
         modifier = Modifier
@@ -244,6 +243,18 @@ fun LoginBody() {
 
         Spacer(modifier = Modifier.height(20.dp))
 
+        ElevatedButton(onClick = {
+            userViewModel.login(email,password){
+                success,message->
+                if(success){
+                    //navigate to dashboard
+                }else{
+                    //show error
+                }
+            }
+        }) {
+            Text("Login")
+        }
 
     }
 
