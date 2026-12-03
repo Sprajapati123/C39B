@@ -39,8 +39,7 @@ class UserViewModel(val userRepo: UserRepo) : ViewModel() {
     ) {
         _loading.postValue(true)
         try {
-            userRepo.register(email, password) {
-                success, msg, userID ->
+            userRepo.register(email, password) { success, msg, userID ->
                 callback(success, msg, userID)
             }
         } finally {
@@ -53,32 +52,69 @@ class UserViewModel(val userRepo: UserRepo) : ViewModel() {
         id: String, model: UserModel,
         callback: (Boolean, String) -> Unit
     ) {
+        _loading.postValue(true)
+        try {
+            userRepo.addUserToDatabase(id, model) { success, msg ->
+                callback(success, msg)
+            }
+        } finally {
+            _loading.postValue(false)
+        }
     }
 
     fun editProfile(
         userId: String, model: UserModel,
         callback: (Boolean, String) -> Unit
     ) {
+        _loading.postValue(true)
+        try {
+            userRepo.editProfile(userId, model) { success, msg ->
+                callback(success, msg)
+            }
+        } finally {
+            _loading.postValue(false)
+        }
     }
 
     fun deleteUser(
         userId: String,
         callback: (Boolean, String) -> Unit
     ) {
+        _loading.postValue(true)
+        try {
+            userRepo.deleteUser(userId) { success, msg ->
+                callback(success, msg)
+            }
+        } finally {
+            _loading.postValue(false)
+        }
     }
 
     fun getUserById(
         id: String,
-        callback: (Boolean, String, UserModel?) -> Unit
     ) {
+        _loading.postValue(true)
+        try {
+            userRepo.getUserById(id) { success, msg, user ->
+
+                _users.postValue(user)
+
+            }
+        } finally {
+            _loading.postValue(false)
+        }
     }
 
     fun getAllUser(
-        callback: (
-            Boolean,
-            String, List<UserModel>?
-        ) -> Unit
     ) {
+        _loading.postValue(true)
+        try {
+            userRepo.getAllUser { success, msg, user ->
+                _allUsers.postValue(user)
+            }
+        } finally {
+            _loading.postValue(false)
+        }
     }
 
     fun logout(callback: (Boolean, String) -> Unit) {
