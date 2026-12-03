@@ -60,6 +60,7 @@ class UserRepoImpl : UserRepo {
         model: UserModel,
         callback: (Boolean, String) -> Unit
     ) {
+//        var id = ref.push().key;
         ref.child(id).setValue(model)
             .addOnCompleteListener {
                 if (it.isSuccessful) {

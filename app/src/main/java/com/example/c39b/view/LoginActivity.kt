@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ElevatedButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -42,10 +43,16 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.c39b.R
+import com.example.c39b.repo.UserRepoImpl
+import com.example.c39b.viewmodel.UserViewModel
 
 class LoginActivity : ComponentActivity() {
+
+    private lateinit var userViewModel: UserViewModel
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         enableEdgeToEdge()
         setContent {
             LoginBody()
@@ -61,6 +68,9 @@ fun LoginBody() {
     var password by remember() { mutableStateOf("") }
 
     var visibility by remember() { mutableStateOf(true) }
+
+    val userViewModel = remember { UserViewModel(repo = UserRepoImpl()) }
+
 
     Column(
         modifier = Modifier
@@ -187,6 +197,7 @@ fun LoginBody() {
         )
 
         Spacer(modifier = Modifier.height(20.dp))
+
         OutlinedTextField(
             value = password,
             visualTransformation = if (visibility) {
@@ -230,6 +241,9 @@ fun LoginBody() {
                 .fillMaxWidth()
                 .padding(horizontal = 20.dp)
         )
+
+        Spacer(modifier = Modifier.height(20.dp))
+
 
     }
 
