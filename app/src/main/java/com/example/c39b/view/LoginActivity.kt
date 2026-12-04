@@ -27,6 +27,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -46,11 +47,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.c39b.DashboardActivity
 import com.example.c39b.R
 import com.example.c39b.repo.UserRepoImpl
 import com.example.c39b.viewmodel.UserViewModel
-import com.google.android.play.integrity.internal.ac
 
 class LoginActivity : ComponentActivity() {
 
@@ -270,6 +269,15 @@ fun LoginBody() {
             }
         }) {
             Text("Login")
+        }
+
+        TextButton(onClick = {
+            val intent = Intent(context, RegistrationActivity::class.java)
+            activity.startActivity(intent);
+
+        }) {
+
+            Text("Don't have account? Sign up")
         }
 
     }

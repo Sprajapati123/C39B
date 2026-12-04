@@ -1,4 +1,4 @@
-package com.example.c39b
+package com.example.c39b.view
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
