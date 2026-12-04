@@ -1,6 +1,9 @@
 package com.example.c39b.view
 
+import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -33,6 +36,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -42,9 +46,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.c39b.DashboardActivity
 import com.example.c39b.R
 import com.example.c39b.repo.UserRepoImpl
 import com.example.c39b.viewmodel.UserViewModel
+import com.google.android.play.integrity.internal.ac
 
 class LoginActivity : ComponentActivity() {
 
@@ -70,6 +76,11 @@ fun LoginBody() {
     var visibility by remember() { mutableStateOf(true) }
 
     val userViewModel = remember { UserViewModel(UserRepoImpl()) }
+
+    val context = LocalContext.current
+
+    val activity = context as Activity
+
 
     Column(
         modifier = Modifier
@@ -244,12 +255,17 @@ fun LoginBody() {
         Spacer(modifier = Modifier.height(20.dp))
 
         ElevatedButton(onClick = {
-            userViewModel.login(email,password){
-                success,message->
-                if(success){
+            userViewModel.login(email, password) { success, message ->
+                if (success) {
+
+                    Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
                     //navigate to dashboard
-                }else{
-                    //show error
+                    val intent = Intent(context, DashboardActivity::class.java)
+                    activity.startActivity(intent);
+                    activity.finish();
+
+                } else {
+                    Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
                 }
             }
         }) {
