@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
@@ -35,8 +36,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.c39b.R
-
-import com.example.c39b.ui.theme.C39BTheme
 
 class DashboardActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -102,7 +101,7 @@ fun DashboardBody() {
         floatingActionButton = {
             FloatingActionButton(onClick = {}) {
                 Icon(
-                    painterResource(R.drawable.baseline_visibility_24),
+                    Icons.Default.Add,
                     contentDescription = null,
                 )
             }
@@ -128,9 +127,9 @@ fun DashboardBody() {
             contentAlignment = Alignment.Center
         ) {
             when (selectedIndex) {
-                0 -> Home1()
-                1 -> Home2()
-                2 -> Home3()
+                0 -> HomeScreen()
+                1 -> SearchScreen()
+                2 -> ProfileScreen()
             }
         }
     }
