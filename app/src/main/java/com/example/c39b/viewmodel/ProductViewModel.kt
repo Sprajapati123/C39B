@@ -78,8 +78,8 @@ class ProductViewModel(val productRepo: ProductRepo) : ViewModel() {
     ) {
         _loading.postValue(true)
         try {
-            productRepo.getAllProduct { success, msg, user ->
-                _allProducts.postValue(user)
+            productRepo.getAllProduct { success, msg, product ->
+                _allProducts.postValue(product)
             }
         } finally {
             _loading.postValue(false)
