@@ -12,8 +12,7 @@ interface ProductRepo {
 
 
     //database
-    fun addProduct(
-        id: String, model: ProductModel,
+    fun addProduct( model: ProductModel,
         callback: (Boolean, String) -> Unit
     )
 

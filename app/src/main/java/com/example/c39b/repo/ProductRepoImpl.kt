@@ -15,13 +15,12 @@ class ProductRepoImpl : ProductRepo {
         database.getReference("products");
 
     override fun addProduct(
-        id: String,
         model: ProductModel,
         callback: (Boolean, String) -> Unit
     ) {
         var newId = ref.push().key.toString();
         model.id = newId;
-        ref.child(id).setValue(model)
+        ref.child(newId).setValue(model)
             .addOnCompleteListener {
                 if (it.isSuccessful) {
                     callback(true, "product added successfully")
@@ -91,9 +90,9 @@ class ProductRepoImpl : ProductRepo {
                     var _allProduct = mutableListOf<ProductModel>()
 
                     for (data in snapshot.children) {
-                        val users = data.getValue(ProductModel::class.java)
-                        if (users != null) {
-                            _allProduct.add(users)
+                        val products = data.getValue(ProductModel::class.java)
+                        if (products != null) {
+                            _allProduct.add(products)
                         }
                     }
                     callback(true, "fetcged", _allProduct)

@@ -1,5 +1,7 @@
 package com.example.c39b.view
 
+import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -33,8 +35,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.core.content.ContextCompat.startActivity
 import com.example.c39b.R
 
 class DashboardActivity : ComponentActivity() {
@@ -58,6 +62,8 @@ fun DashboardBody() {
         BottomNavItem("Profile", Icons.Default.Person)
     )
 
+    val context = LocalContext.current
+    val activity = context as Activity
     var selectedIndex by remember { mutableStateOf(0) }
 
     Scaffold(
@@ -99,7 +105,10 @@ fun DashboardBody() {
                 )
         },
         floatingActionButton = {
-            FloatingActionButton(onClick = {}) {
+            FloatingActionButton(onClick = {
+                val intent = Intent(context, AddProductActivity::class.java)
+                activity.startActivity(intent)
+            }) {
                 Icon(
                     Icons.Default.Add,
                     contentDescription = null,
