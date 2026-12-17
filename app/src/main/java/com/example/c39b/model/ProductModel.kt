@@ -4,15 +4,15 @@ import com.google.firebase.database.PropertyName
 
 data class ProductModel(
     var id : String = "",
-    var pName : String = "",
-    var pPrice : String = "",
-    var PDesc : String = "",
+    var name : String = "",
+    var price : String = "",
+    var desc : String = "",
 ){
     fun toMap() : Map<String,Any?>{
         return mapOf(
-            "pName" to pName,
-            "pPrice" to pPrice,
-            "PDesc" to PDesc,
+            "name" to name,
+            "price" to price,
+            "desc" to desc,
         )
     }
 

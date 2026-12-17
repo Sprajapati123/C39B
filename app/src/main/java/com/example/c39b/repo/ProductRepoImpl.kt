@@ -95,10 +95,6 @@ class ProductRepoImpl : ProductRepo {
                         val products = data.getValue(ProductModel::class.java)
 
                         if (products != null) {
-                            Log.e("checkpoint","${products.id}")
-                            Log.e("checkpoint","${products.PDesc}")
-                            Log.e("checkpoint","${products.pName}")
-                            Log.e("checkpoint","${products.pPrice}")
 
                             _allProduct.add(products)
                         }

@@ -23,7 +23,9 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -72,8 +74,22 @@ fun AddProductBody() {
 
     val context = LocalContext.current
 
-    val activity = context as? Activity
+    val activity = context as Activity
 
+    val productId: String? = activity.intent.getStringExtra("productId")
+
+    val product= productViewModel.products.observeAsState(initial = null)
+
+    LaunchedEffect(product.value) {
+        if(productId != null){
+            productViewModel.getProductById(productId)
+        }
+        if(product.value != null){
+            name = product.value?.name.toString()
+            price = product.value?.price.toString()
+            desc = product.value?.desc.toString()
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -153,17 +169,37 @@ fun AddProductBody() {
 
         ElevatedButton(onClick = {
 
-            val model =
-                ProductModel(id = "", pName = name, pPrice = price, PDesc = desc)
-            productViewModel.addProduct(model) { success, message ->
-                if (success) {
-                    activity?.finish();
-                } else {
-                    Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+            if(productId == null){
+                //add
+                val model =
+                    ProductModel(id = "", name = name, price = price, desc = desc)
+                productViewModel.addProduct(model) { success, message ->
+                    if (success) {
+                        activity?.finish();
+                    } else {
+                        Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }else{
+                //update
+                val model =
+                    ProductModel(id = productId, name = name,price = price, desc = desc)
+                productViewModel.editProduct(productId,model) { success, message ->
+                    if (success) {
+                        activity?.finish();
+                    } else {
+                        Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+                    }
                 }
             }
         }) {
-            Text("Add Product")
+            if (productId == null) {
+                Text("Add Product")
+
+            } else {
+                Text("Update Product")
+
+            }
         }
 
     }
