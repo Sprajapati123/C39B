@@ -1,10 +1,12 @@
 package com.example.c39b.model
 
+import com.google.firebase.database.PropertyName
+
 data class ProductModel(
     var id : String = "",
-    val pName : String = "",
-    val pPrice : String = "",
-    val PDesc : String = "",
+    var pName : String = "",
+    var pPrice : String = "",
+    var PDesc : String = "",
 ){
     fun toMap() : Map<String,Any?>{
         return mapOf(

@@ -1,5 +1,6 @@
 package com.example.c39b.repo
 
+import android.util.Log
 import com.example.c39b.model.ProductModel
 import com.example.c39b.model.UserModel
 import com.google.firebase.database.DataSnapshot
@@ -52,6 +53,7 @@ class ProductRepoImpl : ProductRepo {
         ref.child(productId).removeValue()
             .addOnCompleteListener {
                 if (it.isSuccessful) {
+                    Log.e("checkpoint","fetchedsss")
                     callback(true, "product deleted successfully")
                 } else {
                     callback(false, "${it.exception}")
@@ -91,16 +93,27 @@ class ProductRepoImpl : ProductRepo {
 
                     for (data in snapshot.children) {
                         val products = data.getValue(ProductModel::class.java)
+
                         if (products != null) {
+                            Log.e("checkpoint","${products.id}")
+                            Log.e("checkpoint","${products.PDesc}")
+                            Log.e("checkpoint","${products.pName}")
+                            Log.e("checkpoint","${products.pPrice}")
+
                             _allProduct.add(products)
                         }
                     }
                     callback(true, "fetcged", _allProduct)
 
+                } else {
+                    Log.e("checkpoint","inside else")
+                    callback(false, "unable to fetch", emptyList())
                 }
             }
 
             override fun onCancelled(error: DatabaseError) {
+                Log.e("checkpoint","${error.message}")
+
                 callback(false, error.message, null)
             }
         })

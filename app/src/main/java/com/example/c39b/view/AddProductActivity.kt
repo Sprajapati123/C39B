@@ -154,16 +154,13 @@ fun AddProductBody() {
         ElevatedButton(onClick = {
 
             val model =
-                ProductModel(id = "", name,price,desc)
-            productViewModel.addProduct( model) { success, message ->
+                ProductModel(id = "", pName = name, pPrice = price, PDesc = desc)
+            productViewModel.addProduct(model) { success, message ->
                 if (success) {
                     activity?.finish();
                 } else {
                     Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
-
                 }
-
-
             }
         }) {
             Text("Add Product")

@@ -1,5 +1,6 @@
 package com.example.c39b.viewmodel
 
+import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.example.c39b.model.ProductModel
@@ -18,7 +19,8 @@ class ProductViewModel(val productRepo: ProductRepo) : ViewModel() {
 
 
     //database
-    fun addProduct(model: ProductModel,
+    fun addProduct(
+        model: ProductModel,
         callback: (Boolean, String) -> Unit
     ) {
         _loading.postValue(true)
@@ -74,18 +76,19 @@ class ProductViewModel(val productRepo: ProductRepo) : ViewModel() {
         }
     }
 
-    fun getAllProduct(
-    ) {
+    fun getAllProduct() {
         _loading.postValue(true)
-        try {
-            productRepo.getAllProduct { success, msg, product ->
-                _allProducts.postValue(product)
+
+        productRepo.getAllProduct { success, msg, product ->
+            if (success) {
+//                Log.e("checkpoint", msg)
+                _allProducts.postValue(product ?: emptyList())
             }
-        } finally {
+//            Log.e("checkpoint", msg)
+
             _loading.postValue(false)
         }
     }
-
 
 
 }
