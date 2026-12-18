@@ -1,6 +1,7 @@
 package com.example.c39b.view
 
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
@@ -19,8 +20,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ElevatedButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -30,6 +35,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -74,6 +80,8 @@ fun LoginBody() {
 
     var visibility by remember() { mutableStateOf(true) }
 
+    var rememberMe by remember() { mutableStateOf(false) }
+
     val userViewModel = remember { UserViewModel(UserRepoImpl()) }
 
     val context = LocalContext.current
@@ -81,6 +89,21 @@ fun LoginBody() {
     val activity = context as Activity
 
 
+    val sharedPreferences = context.getSharedPreferences("User", Context.MODE_PRIVATE)
+
+    val editor = sharedPreferences.edit()
+
+    val localEmail : String? = sharedPreferences.getString("email","")
+    val localPassword : String? = sharedPreferences.getString("password","")
+
+
+    LaunchedEffect(Unit) {
+        if(localEmail != null && localPassword != null){
+            email = localEmail
+            password = localPassword
+            rememberMe = true
+        }
+    }
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -253,10 +276,40 @@ fun LoginBody() {
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        ElevatedButton(onClick = {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.fillMaxWidth()) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.weight(3f)
+                ) {
+                Checkbox(
+                    checked = rememberMe,
+                    onCheckedChange = { value ->
+                        rememberMe = value
+                    }
+                )
+                Text("Remember me")
+            }
+            TextButton(onClick = {}) {
+                Text("Forget Password?")
+            }
+        }
+        ElevatedButton(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(20.dp),
+            colors = ButtonDefaults.buttonColors(),
+            shape = RoundedCornerShape(size = 10.dp),
+            onClick = {
+
             userViewModel.login(email, password) { success, message ->
                 if (success) {
-
+                    if(rememberMe){
+                        editor.putString("email",email)
+                        editor.putString("password",password)
+                        editor.apply()
+                    }
                     Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
                     //navigate to dashboard
                     val intent = Intent(context, DashboardActivity::class.java)
