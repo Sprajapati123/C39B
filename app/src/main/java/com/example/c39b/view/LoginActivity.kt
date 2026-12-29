@@ -44,6 +44,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -226,6 +227,7 @@ fun LoginBody() {
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 20.dp)
+                .testTag("email")
         )
 
         Spacer(modifier = Modifier.height(20.dp))
@@ -272,6 +274,7 @@ fun LoginBody() {
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 20.dp)
+                .testTag("password")
         )
 
         Spacer(modifier = Modifier.height(20.dp))
@@ -298,7 +301,8 @@ fun LoginBody() {
         ElevatedButton(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(20.dp),
+                .padding(20.dp)
+                .testTag("login"),
             colors = ButtonDefaults.buttonColors(),
             shape = RoundedCornerShape(size = 10.dp),
             onClick = {
@@ -324,7 +328,9 @@ fun LoginBody() {
             Text("Login")
         }
 
-        TextButton(onClick = {
+        TextButton(
+            modifier = Modifier.testTag("register"),
+            onClick = {
             val intent = Intent(context, RegistrationActivity::class.java)
             activity.startActivity(intent);
 

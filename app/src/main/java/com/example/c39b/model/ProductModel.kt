@@ -7,6 +7,7 @@ data class ProductModel(
     var name : String = "",
     var price : String = "",
     var desc : String = "",
+    var image : String = "",
 ){
     fun toMap() : Map<String,Any?>{
         return mapOf(
