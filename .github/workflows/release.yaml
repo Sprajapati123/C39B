@@ -1,14 +1,14 @@
 name: Build and Release APK
 
-#on:
-#  push:
-#    tags:
-#      - 'v*' # Triggers when you push a tag like v1.0.0
-
 on:
   push:
-    branches:
-      - main # Triggers when you push to main branch
+    tags:
+      - 'v*' # Triggers when you push a tag like v1.0.0
+
+#on:
+#  push:
+#    branches:
+#      - main # Triggers when you push to main branch
 
 permissions:
   contents: write # Required to create releases and upload assets
