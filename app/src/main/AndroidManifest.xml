@@ -2,6 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -18,18 +19,16 @@
             android:label="@string/app_name"
             android:theme="@style/Theme.C39B"
             android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
 
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
         </activity>
         <activity
             android:name=".view.SpotifyActivity"
-            android:exported="false"
+            android:exported="true"
             android:label="@string/title_activity_spotify"
             android:theme="@style/Theme.C39B"
             android:windowSoftInputMode="adjustResize" />
+
+
         <activity
             android:name=".view.LoginActivity"
             android:exported="true"
@@ -44,16 +43,12 @@
         </activity>
         <activity
             android:name=".view.DashboardActivity"
-            android:exported="true"
+            android:exported="false"
             android:label="@string/title_activity_dashboard"
             android:theme="@style/Theme.C39B"
-            android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
+            android:windowSoftInputMode="adjustResize"/>
 
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+
         <activity
             android:name=".view.RegistrationActivity"
             android:exported="true"
@@ -102,6 +97,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".ProfileActivity2"
+            android:exported="false"
+            android:label="@string/title_activity_profile2"
+            android:theme="@style/Theme.C39B"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

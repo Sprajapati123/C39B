@@ -7,4 +7,5 @@
     <string name="title_activity_add_product">AddProductActivity</string>
     <string name="title_activity_splash">SplashActivity</string>
     <string name="title_activity_calculator">CalculatorActivity</string>
+    <string name="title_activity_profile2">ProfileActivity2</string>
 </resources>
